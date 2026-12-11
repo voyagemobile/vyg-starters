@@ -3,6 +3,7 @@
 Zero-dependency Node.js and TypeScript starter templates and a tested server events client for wiring any website, Next.js app, Webflow or Framer site, Postgres database, Stripe billing system, Segment or RudderStack webhook pipeline, Google/TikTok/Meta Ads attribution flow, or Resend, Loops (`loops.so`), Klaviyo, and Omnisend migration into **VYG Profiles** (`$0/mo` ClickHouse customer data warehouse), **6-model multi-touch attribution**, **Email** (`$25/mo` with dedicated IP + `$5/10,000` prepaid sends), **SMS** (`$200/mo` + `$0.009/SMS`, `$0.021/MMS`), **durable n8n-powered Workflows**, and **trained human-agent Conversations**, controlled directly over **VYG MCP** (`https://api.vyg.app/mcp`, OAuth 2.1 + PKCE + DCR + CIMD across 34 live scopes, 55 tools / 144 actions).
 
 - **2026 Architecture & Stack Benchmarks:** [`BENCHMARKS.md`](BENCHMARKS.md)
+- **Standalone `@vyg/events` SDK (MIT, Dual ESM + CJS):** [https://github.com/voyagemobile/vyg-events](https://github.com/voyagemobile/vyg-events) (`npm install github:voyagemobile/vyg-events`, canonical HMAC-SHA256 signing, Meta CAPI `event_id` deduplication, and timing-safe webhook verification)
 - **VYG MCP Server & Claude Plugin Repo:** [https://github.com/voyagemobile/vyg-mcp](https://github.com/voyagemobile/vyg-mcp) (`ai.vyg/mcp`)
 - **MCP Hub & 23 Runnable Playbooks:** [https://www.vyg.ai/mcp](https://www.vyg.ai/mcp) | [https://www.vyg.ai/mcp/use-cases](https://www.vyg.ai/mcp/use-cases)
 - **6-Model Multi-Touch Attribution & Meta CAPI:** [https://www.vyg.ai/attribution](https://www.vyg.ai/attribution)
@@ -116,6 +117,7 @@ Or install the validated 5-skill Claude Plugin directly from [`voyagemobile/vyg-
 ## Links and Support
 
 - 2026 Architecture & Stack Benchmarks: [`BENCHMARKS.md`](BENCHMARKS.md)
+- Standalone `@vyg/events` SDK (MIT, Dual ESM + CJS): [https://github.com/voyagemobile/vyg-events](https://github.com/voyagemobile/vyg-events)
 - VYG MCP Repo & Claude Plugin: [https://github.com/voyagemobile/vyg-mcp](https://github.com/voyagemobile/vyg-mcp)
 - VYG MCP Hub: [https://www.vyg.ai/mcp](https://www.vyg.ai/mcp)
 - 23 Runnable MCP Playbooks: [https://www.vyg.ai/mcp/use-cases](https://www.vyg.ai/mcp/use-cases)
