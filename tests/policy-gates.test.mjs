@@ -1,0 +1,111 @@
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { describe, it } from "node:test";
+
+const REPO_ROOT = resolve(import.meta.dirname, "..");
+const SKIP_DIRS = new Set([".git", "node_modules", "coverage", "dist", ".next"]);
+
+function walkFiles(dir) {
+  const results = [];
+  for (const entry of readdirSync(dir)) {
+    if (SKIP_DIRS.has(entry)) {
+      continue;
+    }
+    const full = join(dir, entry);
+    const stat = statSync(full);
+    if (stat.isDirectory()) {
+      results.push(...walkFiles(full));
+    } else {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+describe("VYG repository policy and hygiene gates", () => {
+  const files = walkFiles(REPO_ROOT);
+
+  it("contains zero em dashes or en dashes across all files", () => {
+    const violations = [];
+    for (const file of files) {
+      const text = readFileSync(file, "utf8");
+      if (text.includes("\u2014") || text.includes("\u2013")) {
+        violations.push(relative(REPO_ROOT, file));
+      }
+    }
+    assert.deepEqual(violations, []);
+  });
+
+  it("never uses CDP or customer data platform in prose (only technical cdp.vyg.app or /cdp/ paths)", () => {
+    const violations = [];
+    for (const file of files) {
+      const rel = relative(REPO_ROOT, file);
+      if (rel === "tests/policy-gates.test.mjs") {
+        continue;
+      }
+      const raw = readFileSync(file, "utf8");
+      const scrubbed = raw
+        .replace(/https?:\/\/cdp\.vyg\.app\/cdp\/[a-zA-Z0-9._/-]*/g, "")
+        .replace(/cdp\.vyg\.app\/cdp\/[a-zA-Z0-9._/-]*/g, "")
+        .replace(/\bcdp:read\b/g, "");
+      if (/\bCDP\b/i.test(scrubbed) || /customer data platform/i.test(scrubbed)) {
+        violations.push(rel);
+      }
+    }
+    assert.deepEqual(violations, []);
+  });
+
+  it("never describes VYG Conversations as AI, a bot, a chatbot, or automated", () => {
+    const violations = [];
+    const forbidden = /\b(?:ai[- ]powered|automated|chatbot|ai)\s+(?:vyg\s+)?conversations\b|\bconversations\s+(?:is|are)\s+(?:an?\s+)?(?:ai|bot|chatbot|automated)\b/i;
+    for (const file of files) {
+      const rel = relative(REPO_ROOT, file);
+      if (rel === "tests/policy-gates.test.mjs") {
+        continue;
+      }
+      const text = readFileSync(file, "utf8");
+      if (forbidden.test(text)) {
+        violations.push(rel);
+      }
+    }
+    assert.deepEqual(violations, []);
+  });
+
+  it("contains zero hardcoded secret-like *_key strings with 24+ alphanumeric chars", () => {
+    const violations = [];
+    const secretLikeKeyProp = /["']?[a-zA-Z0-9_]*_key["']?\s*[:=]\s*["'][A-Za-z0-9_-]{24,}["']/;
+    for (const file of files) {
+      const rel = relative(REPO_ROOT, file);
+      if (rel === "tests/policy-gates.test.mjs") {
+        continue;
+      }
+      const text = readFileSync(file, "utf8");
+      if (secretLikeKeyProp.test(text)) {
+        violations.push(rel);
+      }
+    }
+    assert.deepEqual(violations, []);
+  });
+
+  it("has valid relative import paths across all JS, TS, TSX, and d.ts files", () => {
+    const broken = [];
+    const importRe = /from\s+["'](\.[^"']+)["']/g;
+    for (const file of files) {
+      if (!/\.(mjs|js|ts|tsx)$/.test(file)) {
+        continue;
+      }
+      const text = readFileSync(file, "utf8");
+      let match;
+      while ((match = importRe.exec(text)) !== null) {
+        const spec = match[1];
+        const base = resolve(dirname(file), spec);
+        const candidates = [base, `${base}.ts`, `${base}.tsx`, `${base}.mjs`, `${base}.d.ts`];
+        if (!candidates.some((p) => existsSync(p))) {
+          broken.push(`${relative(REPO_ROOT, file)} -> ${spec}`);
+        }
+      }
+    }
+    assert.deepEqual(broken, []);
+  });
+});

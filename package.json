@@ -1,0 +1,31 @@
+{
+  "name": "vyg-starters",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js and TypeScript starter templates for VYG customer data warehouse, 6-model attribution, Meta CAPI deduplication, Resend and Loops migrations, Stripe PLG webhooks, and Next.js App Router.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://www.vyg.ai/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voyagemobile/vyg-starters.git"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "vyg",
+    "mcp",
+    "customer-data-warehouse",
+    "attribution",
+    "meta-capi",
+    "resend-alternative",
+    "loops-alternative",
+    "nextjs",
+    "stripe",
+    "webhooks",
+    "typescript"
+  ]
+}
