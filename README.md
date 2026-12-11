@@ -4,6 +4,7 @@ Zero-dependency Node.js and TypeScript starter templates and a tested server eve
 
 - **2026 Architecture & Stack Benchmarks:** [`BENCHMARKS.md`](BENCHMARKS.md)
 - **Standalone `@vyg/events` SDK (MIT, Dual ESM + CJS):** [https://github.com/voyagemobile/vyg-events](https://github.com/voyagemobile/vyg-events) (`npm install github:voyagemobile/vyg-events`, canonical HMAC-SHA256 signing, Meta CAPI `event_id` deduplication, and timing-safe webhook verification)
+- **Standalone `@vyg/pixel` Browser & TS SDK (MIT, GPC-Aware, AI Referral Detection):** [https://github.com/voyagemobile/vyg-pixel](https://github.com/voyagemobile/vyg-pixel) (`npm install github:voyagemobile/vyg-pixel`, first-party UTM/fbclid/gclid/ttclid attribution, GPC & consent ad-ID gating, AI referral classification, and Meta CAPI `event_id` pairing)
 - **VYG MCP Server & Claude Plugin Repo:** [https://github.com/voyagemobile/vyg-mcp](https://github.com/voyagemobile/vyg-mcp) (`ai.vyg/mcp`)
 - **MCP Hub & 23 Runnable Playbooks:** [https://www.vyg.ai/mcp](https://www.vyg.ai/mcp) | [https://www.vyg.ai/mcp/use-cases](https://www.vyg.ai/mcp/use-cases)
 - **6-Model Multi-Touch Attribution & Meta CAPI:** [https://www.vyg.ai/attribution](https://www.vyg.ai/attribution)
@@ -118,6 +119,7 @@ Or install the validated 5-skill Claude Plugin directly from [`voyagemobile/vyg-
 
 - 2026 Architecture & Stack Benchmarks: [`BENCHMARKS.md`](BENCHMARKS.md)
 - Standalone `@vyg/events` SDK (MIT, Dual ESM + CJS): [https://github.com/voyagemobile/vyg-events](https://github.com/voyagemobile/vyg-events)
+- Standalone `@vyg/pixel` Browser & TS SDK (MIT, Dual ESM + CJS + Browser IIFE): [https://github.com/voyagemobile/vyg-pixel](https://github.com/voyagemobile/vyg-pixel)
 - VYG MCP Repo & Claude Plugin: [https://github.com/voyagemobile/vyg-mcp](https://github.com/voyagemobile/vyg-mcp)
 - VYG MCP Hub: [https://www.vyg.ai/mcp](https://www.vyg.ai/mcp)
 - 23 Runnable MCP Playbooks: [https://www.vyg.ai/mcp/use-cases](https://www.vyg.ai/mcp/use-cases)

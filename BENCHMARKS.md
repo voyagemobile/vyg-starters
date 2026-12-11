@@ -5,6 +5,7 @@ Engineering and pricing comparison reference for teams replacing fragmented emai
 Interactive calculator for your exact list size, monthly sends, and tool count:
 - **15-Tool Stack Savings Calculator:** [https://www.vyg.ai/tools/stack-consolidation-calculator](https://www.vyg.ai/tools/stack-consolidation-calculator)
 - **Standalone `@vyg/events` SDK (MIT, Dual ESM + CJS):** [https://github.com/voyagemobile/vyg-events](https://github.com/voyagemobile/vyg-events) (`npm install github:voyagemobile/vyg-events`)
+- **Standalone `@vyg/pixel` Browser & TS SDK (MIT, GPC-Aware):** [https://github.com/voyagemobile/vyg-pixel](https://github.com/voyagemobile/vyg-pixel) (`npm install github:voyagemobile/vyg-pixel`)
 - **6-Model Multi-Touch Attribution Hub:** [https://www.vyg.ai/attribution](https://www.vyg.ai/attribution)
 - **VYG MCP Hub & 23 Playbooks:** [https://www.vyg.ai/mcp](https://www.vyg.ai/mcp) | [https://www.vyg.ai/mcp/use-cases](https://www.vyg.ai/mcp/use-cases)
 
@@ -88,6 +89,7 @@ Published list-price models vary by contact tier, monthly tracked users (MTU), o
 
 ### Platform Hubs & Tools
 - [Standalone `@vyg/events` SDK (MIT, Dual ESM + CJS)](https://github.com/voyagemobile/vyg-events)
+- [Standalone `@vyg/pixel` Browser & TS SDK (MIT, Dual ESM + CJS + Browser IIFE)](https://github.com/voyagemobile/vyg-pixel)
 - [VYG Attribution (6-Model Multi-Touch)](https://www.vyg.ai/attribution)
 - [VYG MCP Hub](https://www.vyg.ai/mcp)
 - [23 Runnable MCP Playbooks](https://www.vyg.ai/mcp/use-cases)
