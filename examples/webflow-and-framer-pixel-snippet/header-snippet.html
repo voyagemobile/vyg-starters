@@ -1,0 +1,160 @@
+<!--
+  VYG First-Party Pixel + Webflow / Framer Attribution & Form Capture
+  Paste into:
+    - Webflow: Site Settings -> Custom Code -> Head Code
+    - Framer:  Site Settings -> General -> Custom Code -> End of <head> tag
+
+  Replace "yourdomain.com" with your registered VYG site key and
+  "/api/vyg-form-proxy" with your deployed proxy route URL.
+-->
+<script>
+  (function () {
+    var VYG_SITE_DOMAIN = "yourdomain.com";
+    var VYG_FORM_PROXY_URL = "/api/vyg-form-proxy";
+    var STORAGE_NAME = "vyg_attribution_v1";
+    var TRACKED_PARAMS = [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term",
+      "fbclid",
+      "gclid",
+      "wbraid",
+      "gbraid",
+      "ttclid"
+    ];
+
+    if (navigator.globalPrivacyControl === true) {
+      return;
+    }
+
+    var pixelScript = document.createElement("script");
+    pixelScript.src = "https://cdp.vyg.app/cdp/vyg.js";
+    pixelScript.setAttribute("data-site-key", VYG_SITE_DOMAIN);
+    pixelScript.defer = true;
+    document.head.appendChild(pixelScript);
+
+    function readStoredAttribution() {
+      try {
+        var raw = sessionStorage.getItem(STORAGE_NAME);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_err) {
+        return {};
+      }
+    }
+
+    function captureUrlAttribution() {
+      var stored = readStoredAttribution();
+      var params = new URLSearchParams(window.location.search);
+      var updated = false;
+      for (var i = 0; i < TRACKED_PARAMS.length; i += 1) {
+        var key = TRACKED_PARAMS[i];
+        var val = params.get(key);
+        if (val && val.trim().length > 0 && val.length <= 512) {
+          stored[key] = val.trim();
+          updated = true;
+        }
+      }
+      if (updated) {
+        stored.landing_page = stored.landing_page || window.location.href;
+        stored.captured_at = new Date().toISOString();
+        try {
+          sessionStorage.setItem(STORAGE_NAME, JSON.stringify(stored));
+        } catch (_err) {
+          // Ignore storage quota or private-browsing errors.
+        }
+      }
+      return stored;
+    }
+
+    function makeEventId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return "wf_" + window.crypto.randomUUID().replace(/-/g, "").slice(0, 24);
+      }
+      return "wf_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+    }
+
+    var attribution = captureUrlAttribution();
+
+    document.addEventListener(
+      "submit",
+      function (event) {
+        var form = event.target;
+        if (!form || form.tagName !== "FORM") {
+          return;
+        }
+        if (form.hasAttribute("data-vyg-ignore")) {
+          return;
+        }
+
+        var formData = new FormData(form);
+        var email = String(
+          formData.get("email") || formData.get("Email") || formData.get("work_email") || ""
+        )
+          .trim()
+          .toLowerCase();
+        var phone = String(formData.get("phone") || formData.get("Phone") || "").trim();
+        var firstName = String(
+          formData.get("first_name") || formData.get("firstName") || formData.get("name") || ""
+        ).trim();
+        var lastName = String(
+          formData.get("last_name") || formData.get("lastName") || ""
+        ).trim();
+
+        if (!email && !phone) {
+          return;
+        }
+
+        var formName =
+          form.getAttribute("data-vyg-form") ||
+          form.getAttribute("data-name") ||
+          form.getAttribute("name") ||
+          form.getAttribute("id") ||
+          "website_form";
+
+        var eventId = makeEventId();
+        var payload = {
+          eventId: eventId,
+          formName: formName,
+          platform: form.hasAttribute("data-wf-page-id") ? "webflow" : "framer",
+          email: email || undefined,
+          phone: phone || undefined,
+          firstName: firstName || undefined,
+          lastName: lastName || undefined,
+          pageUrl: window.location.href,
+          referrer: document.referrer || "",
+          attribution: Object.assign({}, readStoredAttribution(), attribution)
+        };
+
+        window.vyg = window.vyg || [];
+        window.vyg.push([
+          "track",
+          "formSubmitted",
+          {
+            event_id: eventId,
+            form_name: formName,
+            utm_source: payload.attribution.utm_source || null,
+            utm_campaign: payload.attribution.utm_campaign || null
+          }
+        ]);
+
+        var body = JSON.stringify(payload);
+        if (navigator.sendBeacon) {
+          var blob = new Blob([body], { type: "application/json" });
+          navigator.sendBeacon(VYG_FORM_PROXY_URL, blob);
+        } else {
+          fetch(VYG_FORM_PROXY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: body,
+            keepalive: true
+          }).catch(function () {
+            // Non-blocking telemetry send.
+          });
+        }
+      },
+      true
+    );
+  })();
+</script>

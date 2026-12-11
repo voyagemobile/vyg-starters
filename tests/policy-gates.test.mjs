@@ -72,6 +72,29 @@ describe("VYG repository policy and hygiene gates", () => {
     assert.deepEqual(violations, []);
   });
 
+  it("never contains unapproved legacy brand claims", () => {
+    const violations = [];
+    const forbiddenClaims = [
+      /550\+\s*brands/i,
+      /\$455M/i,
+      /22M\s+conversations/i,
+      /pay\s+only\s+on\s+recovered\s+sales/i,
+    ];
+    for (const file of files) {
+      const rel = relative(REPO_ROOT, file);
+      if (rel === "tests/policy-gates.test.mjs") {
+        continue;
+      }
+      const text = readFileSync(file, "utf8");
+      for (const re of forbiddenClaims) {
+        if (re.test(text)) {
+          violations.push(`${rel} (${re.source})`);
+        }
+      }
+    }
+    assert.deepEqual(violations, []);
+  });
+
   it("contains zero hardcoded secret-like *_key strings with 24+ alphanumeric chars", () => {
     const violations = [];
     const secretLikeKeyProp = /["']?[a-zA-Z0-9_]*_key["']?\s*[:=]\s*["'][A-Za-z0-9_-]{24,}["']/;
@@ -107,5 +130,56 @@ describe("VYG repository policy and hygiene gates", () => {
       }
     }
     assert.deepEqual(broken, []);
+  });
+
+  it("cross-links all 10 buyer guides and 8 technical teardowns in BENCHMARKS.md", () => {
+    const benchmarks = readFileSync(join(REPO_ROOT, "BENCHMARKS.md"), "utf8");
+    const requiredUrls = [
+      "https://www.vyg.ai/compare/best-klaviyo-alternatives",
+      "https://www.vyg.ai/compare/best-hubspot-alternatives",
+      "https://www.vyg.ai/compare/best-resend-alternatives",
+      "https://www.vyg.ai/compare/best-loops-alternatives",
+      "https://www.vyg.ai/compare/best-omnisend-and-mailchimp-alternatives",
+      "https://www.vyg.ai/compare/best-triple-whale-and-northbeam-alternatives",
+      "https://www.vyg.ai/compare/best-segment-and-rudderstack-alternatives",
+      "https://www.vyg.ai/compare/best-posthog-mixpanel-and-amplitude-alternatives",
+      "https://www.vyg.ai/compare/best-marketing-mcp-servers",
+      "https://www.vyg.ai/compare/best-meta-capi-and-server-side-tracking-platforms",
+      "https://www.vyg.ai/attribution",
+      "https://www.vyg.ai/mcp",
+      "https://www.vyg.ai/mcp/use-cases",
+      "https://www.vyg.ai/tools/stack-consolidation-calculator",
+      "https://www.vyg.ai/blog/nextjs-app-router-first-party-pixel-and-mcp-data-warehouse-teardown",
+      "https://www.vyg.ai/blog/segment-webhook-bridge-and-rudderstack-migration-tco-teardown",
+      "https://www.vyg.ai/blog/meta-capi-event-id-deduplication-and-emq-9-plus-implementation-teardown",
+      "https://www.vyg.ai/blog/resend-to-vyg-migration-teardown-transactional-plus-lifecycle-email-warehouse",
+      "https://www.vyg.ai/blog/loops-so-to-vyg-migration-teardown-saas-plg-lifecycle-email-and-mcp",
+      "https://www.vyg.ai/blog/omnisend-and-mailchimp-migration-teardown-unified-email-sms-and-attribution",
+      "https://www.vyg.ai/blog/northbeam-hyros-and-rockerbox-pricing-tco-and-warehouse-migration-teardown",
+      "https://www.vyg.ai/blog/elevar-and-blotout-server-side-tagging-vs-native-attribution-warehouse-teardown",
+    ];
+    for (const url of requiredUrls) {
+      assert.ok(benchmarks.includes(url), `BENCHMARKS.md missing required URL: ${url}`);
+    }
+  });
+
+  it("documents all 10 starters and BENCHMARKS.md in README.md", () => {
+    const readme = readFileSync(join(REPO_ROOT, "README.md"), "utf8");
+    const requiredPaths = [
+      "BENCHMARKS.md",
+      "examples/nextjs-pixel-and-events/",
+      "examples/webflow-and-framer-pixel-snippet/",
+      "examples/segment-rudderstack-webhook-bridge/",
+      "examples/google-tiktok-server-side-attribution/",
+      "examples/meta-capi-event-id-dedup/",
+      "examples/resend-to-vyg-adapter/",
+      "examples/loops-to-vyg-adapter/",
+      "examples/omnisend-klaviyo-csv-export-to-vyg/",
+      "examples/stripe-plg-webhooks/",
+      "examples/postgres-cdc-to-vyg-events/",
+    ];
+    for (const p of requiredPaths) {
+      assert.ok(readme.includes(p), `README.md missing starter link: ${p}`);
+    }
   });
 });

@@ -14,6 +14,18 @@
       "reason": "Canonical public GitHub URLs for VYG open-source repositories"
     },
     {
+      "path": "BENCHMARKS.md",
+      "pattern": "service@vyg\\.ai",
+      "rule": "pii/email",
+      "reason": "Official public VYG support contact email listed in reference footer"
+    },
+    {
+      "path": "BENCHMARKS.md",
+      "pattern": "https://github\\.com/",
+      "rule": "ref/repo-or-pr",
+      "reason": "Canonical public GitHub URL for VYG companion MCP repository"
+    },
+    {
       "path": "package.json",
       "pattern": "\"url\": \"https://github\\.com/",
       "rule": "ref/repo-or-pr",
