@@ -3,6 +3,7 @@
 Zero-dependency Node.js and TypeScript starter templates and a tested server events client for wiring any website, Next.js app, Webflow or Framer site, Postgres database, Stripe billing system, Segment or RudderStack webhook pipeline, Google/TikTok/Meta Ads attribution flow, or Resend, Loops (`loops.so`), Klaviyo, and Omnisend migration into **VYG Profiles** (`$0/mo` ClickHouse customer data warehouse), **6-model multi-touch attribution**, **Email** (`$25/mo` with dedicated IP + `$5/10,000` prepaid sends), **SMS** (`$200/mo` + `$0.009/SMS`, `$0.021/MMS`), **durable n8n-powered Workflows**, and **trained human-agent Conversations**, controlled directly over **VYG MCP** (`https://api.vyg.app/mcp`, OAuth 2.1 + PKCE + DCR + CIMD across 34 live scopes, 55 tools / 144 actions).
 
 - **2026 Architecture & Stack Benchmarks:** [`BENCHMARKS.md`](BENCHMARKS.md)
+- **Open 2026 Email & SMS Pricing Index (14 Platforms x 6 List Sizes, MIT/CC-BY-4.0):** [`2026-PRICING-INDEX.md`](2026-PRICING-INDEX.md) | [`data/2026-email-sms-pricing.csv`](data/2026-email-sms-pricing.csv) | [https://www.vyg.ai/research/2026-email-and-sms-pricing-index](https://www.vyg.ai/research/2026-email-and-sms-pricing-index)
 - **Standalone `@vyg/events` SDK (MIT, Dual ESM + CJS):** [https://github.com/voyagemobile/vyg-events](https://github.com/voyagemobile/vyg-events) (`npm install github:voyagemobile/vyg-events`, canonical HMAC-SHA256 signing, Meta CAPI `event_id` deduplication, and timing-safe webhook verification)
 - **Standalone `@vyg/pixel` Browser & TS SDK (MIT, GPC-Aware, AI Referral Detection):** [https://github.com/voyagemobile/vyg-pixel](https://github.com/voyagemobile/vyg-pixel) (`npm install github:voyagemobile/vyg-pixel`, first-party UTM/fbclid/gclid/ttclid attribution, GPC & consent ad-ID gating, AI referral classification, and Meta CAPI `event_id` pairing)
 - **VYG MCP Server & Claude Plugin Repo:** [https://github.com/voyagemobile/vyg-mcp](https://github.com/voyagemobile/vyg-mcp) (`ai.vyg/mcp`)
@@ -106,6 +107,38 @@ Or install the validated 5-skill Claude Plugin directly from [`voyagemobile/vyg-
 
 ---
 
+## Free Interactive Tools, Templates & Category Guides
+
+### Free Interactive Calculators, Template Libraries & Open Research
+
+| Resource | What It Covers | Direct Link |
+|---|---|---|
+| **2026 Email & SMS Pricing Index** | 14 platforms compared across 6 list sizes (10k to 500k contacts) with open CSV in [`data/2026-email-sms-pricing.csv`](data/2026-email-sms-pricing.csv) and summary in [`2026-PRICING-INDEX.md`](2026-PRICING-INDEX.md). | [https://www.vyg.ai/research/2026-email-and-sms-pricing-index](https://www.vyg.ai/research/2026-email-and-sms-pricing-index) |
+| **Email & SMS ROI Calculator** | Model exact list size, send frequency, conversion rate, and AOV against VYG prepaid pricing (`$0/mo` Profiles + `$25/mo` Email + `$5/10k` + `$200/mo` SMS + `$0.009/seg`). | [https://www.vyg.ai/tools/email-and-sms-roi-calculator](https://www.vyg.ai/tools/email-and-sms-roi-calculator) |
+| **SMS Character & Cost Counter** | Live GSM-7 vs UCS-2/emoji segment split counter and instant prepaid send cost calculator. | [https://www.vyg.ai/tools/sms-character-and-cost-counter](https://www.vyg.ai/tools/sms-character-and-cost-counter) |
+| **SMS Compliance & Quiet Hours Checker** | TCPA and state mini-TCPA quiet-hours validator and opt-out wording check by recipient timezone. | [https://www.vyg.ai/tools/sms-compliance-and-quiet-hours-checker](https://www.vyg.ai/tools/sms-compliance-and-quiet-hours-checker) |
+| **SMS Marketing Templates** | Copy-and-paste lifecycle, launch, abandoned cart, and VIP SMS templates sized for clean GSM-7 delivery. | [https://www.vyg.ai/templates/sms-marketing](https://www.vyg.ai/templates/sms-marketing) |
+| **Email Marketing Templates** | Lifecycle, welcome, replenishment, win-back, and SaaS onboarding email templates ready for dedicated-IP delivery. | [https://www.vyg.ai/templates/email-marketing](https://www.vyg.ai/templates/email-marketing) |
+
+### Category Pillar Guides
+
+| Category | Guide URL |
+|---|---|
+| **Email Marketing** | [https://www.vyg.ai/email-marketing](https://www.vyg.ai/email-marketing) |
+| **SMS Marketing** | [https://www.vyg.ai/sms-marketing](https://www.vyg.ai/sms-marketing) |
+| **SMS for Ecommerce** | [https://www.vyg.ai/sms-for-ecommerce](https://www.vyg.ai/sms-for-ecommerce) |
+| **SMS for Business** | [https://www.vyg.ai/sms-for-business](https://www.vyg.ai/sms-for-business) |
+| **Email Marketing for Ecommerce** | [https://www.vyg.ai/email-marketing-for-ecommerce](https://www.vyg.ai/email-marketing-for-ecommerce) |
+| **Email Marketing for SaaS** | [https://www.vyg.ai/email-marketing-for-saas](https://www.vyg.ai/email-marketing-for-saas) |
+| **Marketing Automation** | [https://www.vyg.ai/marketing-automation](https://www.vyg.ai/marketing-automation) |
+| **Abandoned Cart Recovery** | [https://www.vyg.ai/abandoned-cart-recovery](https://www.vyg.ai/abandoned-cart-recovery) |
+| **Transactional Email** | [https://www.vyg.ai/transactional-email](https://www.vyg.ai/transactional-email) |
+| **Transactional SMS** | [https://www.vyg.ai/transactional-sms](https://www.vyg.ai/transactional-sms) |
+| **RCS Marketing** | [https://www.vyg.ai/rcs-marketing](https://www.vyg.ai/rcs-marketing) |
+| **WhatsApp Marketing** | [https://www.vyg.ai/whatsapp-marketing](https://www.vyg.ai/whatsapp-marketing) |
+
+---
+
 ## VYG Platform Notes
 
 - **Customer Data Warehouse (`$0/mo`):** VYG Profiles stores unlimited website visitors, guest buyers, B2B companies, and server events in ClickHouse with zero contact-tier or MTU taxes.
@@ -118,6 +151,7 @@ Or install the validated 5-skill Claude Plugin directly from [`voyagemobile/vyg-
 ## Links and Support
 
 - 2026 Architecture & Stack Benchmarks: [`BENCHMARKS.md`](BENCHMARKS.md)
+- 2026 Email & SMS Pricing Index (Open CSV + Summary): [`2026-PRICING-INDEX.md`](2026-PRICING-INDEX.md) | [`data/2026-email-sms-pricing.csv`](data/2026-email-sms-pricing.csv) | [https://www.vyg.ai/research/2026-email-and-sms-pricing-index](https://www.vyg.ai/research/2026-email-and-sms-pricing-index)
 - Standalone `@vyg/events` SDK (MIT, Dual ESM + CJS): [https://github.com/voyagemobile/vyg-events](https://github.com/voyagemobile/vyg-events)
 - Standalone `@vyg/pixel` Browser & TS SDK (MIT, Dual ESM + CJS + Browser IIFE): [https://github.com/voyagemobile/vyg-pixel](https://github.com/voyagemobile/vyg-pixel)
 - VYG MCP Repo & Claude Plugin: [https://github.com/voyagemobile/vyg-mcp](https://github.com/voyagemobile/vyg-mcp)

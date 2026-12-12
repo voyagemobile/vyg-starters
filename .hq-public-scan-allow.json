@@ -36,6 +36,24 @@
       "pattern": "\"url\": \"https://github\\.com/",
       "rule": "ref/repo-or-pr",
       "reason": "Canonical repository URL of this public package"
+    },
+    {
+      "path": "data/2026-email-sms-pricing.csv",
+      "pattern": "\\$[0-9][0-9.,]*",
+      "rule": "biz/money",
+      "reason": "Published 2026 public list pricing estimates in MIT/CC-BY-4.0 open benchmark dataset"
+    },
+    {
+      "path": "2026-PRICING-INDEX.md",
+      "pattern": "\\$[0-9][0-9.,]*",
+      "rule": "biz/money",
+      "reason": "Published 2026 public list pricing estimates in MIT/CC-BY-4.0 open pricing index summary"
+    },
+    {
+      "path": "README.md",
+      "pattern": "\\$[0-9][0-9.,]*",
+      "rule": "biz/money",
+      "reason": "Published 2026 VYG public list pricing figures in README"
     }
   ]
 }

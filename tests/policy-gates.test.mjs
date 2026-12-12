@@ -182,4 +182,49 @@ describe("VYG repository policy and hygiene gates", () => {
       assert.ok(readme.includes(p), `README.md missing starter link: ${p}`);
     }
   });
+
+  it("includes the open 2026 pricing index dataset (14 platforms x 6 list sizes) and cross-links all 17 head-term hubs, tools, and templates", () => {
+    const csv = readFileSync(join(REPO_ROOT, "data/2026-email-sms-pricing.csv"), "utf8").trim();
+    const lines = csv.split(/\r?\n/);
+    assert.equal(lines.length, 85, "Expected header + 84 data rows (14 platforms x 6 list sizes)");
+
+    const platforms = new Set(lines.slice(1).map((line) => line.split(",")[0]));
+    assert.equal(platforms.size, 14, "Expected 14 distinct platforms in pricing CSV");
+
+    const pricingDoc = readFileSync(join(REPO_ROOT, "2026-PRICING-INDEX.md"), "utf8");
+    const requiredPricingUrls = [
+      "https://www.vyg.ai/research/2026-email-and-sms-pricing-index",
+      "https://www.vyg.ai/tools/email-and-sms-roi-calculator",
+      "https://www.vyg.ai/tools/sms-character-and-cost-counter",
+      "https://www.vyg.ai/tools/sms-compliance-and-quiet-hours-checker",
+    ];
+    for (const url of requiredPricingUrls) {
+      assert.ok(pricingDoc.includes(url), `2026-PRICING-INDEX.md missing URL: ${url}`);
+    }
+
+    const readme = readFileSync(join(REPO_ROOT, "README.md"), "utf8");
+    const requiredReadmeUrls = [
+      "https://www.vyg.ai/email-marketing",
+      "https://www.vyg.ai/sms-marketing",
+      "https://www.vyg.ai/sms-for-ecommerce",
+      "https://www.vyg.ai/sms-for-business",
+      "https://www.vyg.ai/email-marketing-for-ecommerce",
+      "https://www.vyg.ai/email-marketing-for-saas",
+      "https://www.vyg.ai/marketing-automation",
+      "https://www.vyg.ai/abandoned-cart-recovery",
+      "https://www.vyg.ai/transactional-email",
+      "https://www.vyg.ai/transactional-sms",
+      "https://www.vyg.ai/rcs-marketing",
+      "https://www.vyg.ai/whatsapp-marketing",
+      "https://www.vyg.ai/tools/sms-character-and-cost-counter",
+      "https://www.vyg.ai/tools/sms-compliance-and-quiet-hours-checker",
+      "https://www.vyg.ai/tools/email-and-sms-roi-calculator",
+      "https://www.vyg.ai/templates/sms-marketing",
+      "https://www.vyg.ai/templates/email-marketing",
+      "https://www.vyg.ai/research/2026-email-and-sms-pricing-index",
+    ];
+    for (const url of requiredReadmeUrls) {
+      assert.ok(readme.includes(url), `README.md missing head-term/tool URL: ${url}`);
+    }
+  });
 });
