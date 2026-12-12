@@ -1,6 +1,6 @@
 # VYG Starters
 
-Zero-dependency Node.js and TypeScript starter templates and a tested server events client for wiring any website, Next.js app, Webflow or Framer site, Postgres database, Stripe billing system, Segment or RudderStack webhook pipeline, Google/TikTok/Meta Ads attribution flow, or Resend, Loops (`loops.so`), Klaviyo, and Omnisend migration into **VYG Profiles** (`$0/mo` ClickHouse customer data warehouse), **6-model multi-touch attribution**, **Email** (`$25/mo` with dedicated IP + `$5/10,000` prepaid sends), **SMS** (`$200/mo` + `$0.009/SMS`, `$0.021/MMS`), **durable n8n-powered Workflows**, and **trained human-agent Conversations**, controlled directly over **VYG MCP** (`https://api.vyg.app/mcp`, OAuth 2.1 + PKCE + DCR + CIMD across 34 live scopes, 55 tools / 144 actions).
+Zero-dependency Node.js and TypeScript starter templates and a tested server events client for wiring any website, Next.js app, Webflow or Framer site, Postgres database, Stripe billing system, Segment or RudderStack webhook pipeline, Google/TikTok/Meta Ads attribution flow, or Resend, Loops (`loops.so`), Klaviyo, and Omnisend migration into **VYG Profiles** (`$0/mo` ClickHouse customer data warehouse), **6-model multi-touch attribution**, **Email** (`$25/mo` with dedicated IP + `$5/10,000` prepaid sends), **SMS** (`$200/mo` + `$0.009/SMS`, `$0.021/MMS`), **durable Workflows**, and **trained human-agent Conversations**, controlled directly over **VYG MCP** (`https://api.vyg.app/mcp`, OAuth 2.1 + PKCE + DCR + CIMD across 34 live scopes, 55 tools / 144 actions).
 
 - **2026 Architecture & Stack Benchmarks:** [`BENCHMARKS.md`](BENCHMARKS.md)
 - **Open 2026 Email & SMS Pricing Index (14 Platforms x 6 List Sizes, MIT/CC-BY-4.0):** [`2026-PRICING-INDEX.md`](2026-PRICING-INDEX.md) | [`data/2026-email-sms-pricing.csv`](data/2026-email-sms-pricing.csv) | [https://www.vyg.ai/research/2026-email-and-sms-pricing-index](https://www.vyg.ai/research/2026-email-and-sms-pricing-index)
@@ -22,7 +22,7 @@ flowchart LR
   Server["Server APIs, Bridges & Workers\n@vyg/events-client (<=50 events, <=256KB)\nSegment / RudderStack / Postgres / Stripe\nResend / Loops / Klaviyo / Omnisend"] --> Warehouse
   Warehouse["VYG Profiles\n$0/mo ClickHouse Customer Data Warehouse"]
   Warehouse --> Attr["6-Model Attribution\nMeta CAPI, Google Ads & TikTok\nShared event_id Deduplication"]
-  Warehouse --> Channels["Activation Channels\nEmail ($25/mo + $5/10k), SMS ($200/mo),\nDurable n8n Workflows & Trained Human Conversations"]
+  Warehouse --> Channels["Activation Channels\nEmail ($25/mo + $5/10k), SMS ($200/mo),\nDurable Workflows & Trained Human Conversations"]
   MCP["Claude, ChatGPT, Claude Code,\nCursor, Codex, Grok\nOAuth 2.1 -> api.vyg.app/mcp"] <--> Warehouse
   MCP <--> Attr
   MCP <--> Channels
@@ -44,7 +44,7 @@ flowchart LR
                        |                         |
                        v                         v
           +------------------------+  +------------------------------+
-          | 6-Model Attribution &  |  | Email, SMS, n8n Workflows &  |
+          | 6-Model Attribution &  |  | Email, SMS, Workflows &      |
           | Meta / Google / TikTok |  | Trained Human Conversations  |
           +------------------------+  +------------------------------+
                                        ^
@@ -144,7 +144,7 @@ Or install the validated 5-skill Claude Plugin directly from [`voyagemobile/vyg-
 - **Customer Data Warehouse (`$0/mo`):** VYG Profiles stores unlimited website visitors, guest buyers, B2B companies, and server events in ClickHouse with zero contact-tier or MTU taxes.
 - **Verified Email (`$25/mo` + `$5/10,000`):** LIVE dedicated-IP SES email (`$25/mo` with dedicated IP + `$5` per 10,000 prepaid sends) with fail-closed suppression lists and automated SPF, DKIM, DMARC, and warm-up guards.
 - **SMS (`$200/mo` + `$0.009/SMS`, `$0.021/MMS`):** LIVE compliant SMS and MMS with opt-in forms, quiet-hour enforcement, and consent-attested imports.
-- **Durable Workflows:** LIVE durable n8n-powered event-driven Workflows connecting profiles, email, SMS, webhooks, and store discounts.
+- **Durable Workflows:** LIVE durable event-driven Workflows connecting profiles, email, SMS, webhooks, and store discounts.
 - **Human-Handled Conversations:** VYG Conversations is operated exclusively by trained human agents (real people, never AI, bots, or chatbots). Over MCP, conversation tools are strictly read-only while trained human agents answer shoppers directly.
 - **No Secrets in Code:** Store your `vyg_` API key and webhook signing secrets in environment variables (`process.env.VYG_API_KEY`, `process.env.STRIPE_WEBHOOK_SECRET`, `process.env.SEGMENT_WEBHOOK_SECRET`), never in source control or chat prompts.
 
