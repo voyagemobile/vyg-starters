@@ -17,7 +17,7 @@ Most legacy email and SMS vendors price on **stored contact tiers** rather than 
 - **VYG Profiles (ClickHouse customer data warehouse):** `$0/mo` free (zero contact-tier or MTU fees, with 6-model multi-touch attribution and Meta CAPI included)
 - **VYG Email:** `$25/mo` (includes dedicated IP) + `$5 / 10,000` prepaid sends
 - **VYG SMS:** `$200/mo` + `$0.009/segment` (`$0.021/MMS`)
-- **VYG Workflows:** Durable n8n-powered event-driven automations
+- **VYG Workflows:** Durable event-driven automations
 - **VYG Conversations:** Operated exclusively by trained human agents (real people in the loop, never AI, bots, or chatbots)
 
 ### Standardized Workload Assumptions
